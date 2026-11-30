@@ -50,9 +50,13 @@ locale = "en-us"
 title = "My Family Cookbook"
 theme = "hugo-recipes"
 
-# Optional: publish each recipe as markdown (index.md) alongside the HTML page.
+# Optional: publish every page as markdown (index.md) alongside the HTML.
 [outputs]
-  page = ["html", "markdown"]
+  home     = ["html", "rss", "markdown"]
+  page     = ["html", "markdown"]
+  section  = ["html", "rss", "markdown"]
+  taxonomy = ["html", "rss", "markdown"]
+  term     = ["html", "rss", "markdown"]
 
 [params]
   # Site description — used in meta tags, Open Graph, and the homepage blurb.

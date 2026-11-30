@@ -1,9 +1,9 @@
 # {{ .Title }}
 {{ with .Params.servings }}
 - Servings: {{ . }}{{ end }}{{ with .Params.prep_time }}
-- Prep time: {{ . }} min{{ end }}{{ with .Params.cook_time }}
-- Cook time: {{ . }} min{{ end }}{{ with .Params.tags }}
+- Prep time: {{ . }} {{ $.Params.prep_increment | default "min" }}{{ end }}{{ with .Params.cook_time }}
+- Cook time: {{ . }} {{ $.Params.cook_increment | default "min" }}{{ end }}{{ with .Params.tags }}
 - Tags: {{ delimit . ", " }}{{ end }}
-- Source: {{ .Permalink }}
+- Source: <{{ .Permalink }}>
 
-{{ .RawContent }}
+{{ .RawContent | strings.TrimSpace }}
