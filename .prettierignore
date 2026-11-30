@@ -4,3 +4,6 @@ public
 # Hugo Go-template JSON outputs (not parseable as JSON or go-template HTML)
 layouts/_default/home.manifest.json
 *.toml
+
+# Hugo Go-template markdown outputs (whitespace-sensitive; prettier would break them)
+layouts/**/*.md
