@@ -46,9 +46,13 @@ Add the following to your `hugo.toml` (or equivalent `config.toml` / `config.yam
 
 ```toml
 baseURL = "https://example.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "My Family Cookbook"
 theme = "hugo-recipes"
+
+# Optional: publish each recipe as markdown (index.md) alongside the HTML page.
+[outputs]
+  page = ["html", "markdown"]
 
 [params]
   # Site description — used in meta tags, Open Graph, and the homepage blurb.

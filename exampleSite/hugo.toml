@@ -1,9 +1,13 @@
 title            = "My Family Cookbook"
 baseURL          = "https://example.com/"
-languageCode     = "en-us"
+locale           = "en-us"
 enableGitInfo    = true
 sectionPagesMenu = "main"
 theme            = ["github.com/butlerx/hugo-recipes"]
+
+# Publish each recipe as markdown (index.md) alongside the HTML page.
+[outputs]
+page = ["html", "markdown"]
 
 [pagination]
 pagerSize = 20
