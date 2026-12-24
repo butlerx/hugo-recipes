@@ -1,20 +1,22 @@
 /* --- Colour Variables --- */
 
 :root {
+  color-scheme: dark;
+
   --base-00: #2d2d2d;
   --base-01: #393939;
   --base-02: #515151;
   --base-03: #747369;
-  --base-04: #a09f93;
+  --base-04: #b8b6ac;
   --base-05: #d3d0c8;
   --base-06: #e8e6df;
   --base-07: #f2f0ec;
-  --base-08: #f2777a;
+  --base-08: #f58b8e;
   --base-09: #f99157;
   --base-0a: #fc6;
   --base-0b: #9c9;
   --base-0c: #6cc;
-  --base-0d: #69c;
+  --base-0d: #a8c9ea;
   --base-0e: #c9c;
   --base-0f: #d27b53;
 }
@@ -48,7 +50,13 @@ body {
 }
 
 a {
+  color: var(--base-0d);
   text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--base-0a);
+  outline-offset: 3px;
 }
 
 h1 {
@@ -131,7 +139,7 @@ footer {
   }
 
   & a {
-    color: var(--base-03);
+    color: var(--base-04);
     text-decoration: none;
   }
 }
@@ -304,7 +312,7 @@ footer {
 
 .recipe-card {
   display: block;
-  background-color: var(--base-06);
+  background-color: var(--base-01);
   border-radius: 0.5em;
   padding: 1.2em;
   transition:
@@ -318,7 +326,7 @@ footer {
 
   & h3 {
     margin: 0 0 0.5em;
-    color: var(--base-00);
+    color: var(--base-07);
     font-size: 1.1em;
   }
 
@@ -326,7 +334,7 @@ footer {
     display: flex;
     gap: 1em;
     font-size: 0.8em;
-    color: var(--base-03);
+    color: var(--base-04);
     margin-bottom: 0.6em;
   }
 
@@ -363,7 +371,7 @@ footer {
   flex: 1;
   min-width: 8em;
   padding: 1em;
-  background-color: var(--base-06);
+  background-color: var(--base-00);
   border-radius: 0.5em;
   text-align: center;
 
@@ -375,13 +383,13 @@ footer {
     font-size: 0.75em;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--base-03);
+    color: var(--base-04);
   }
 
   & .stats-value {
     font-size: 1.1em;
     font-weight: bold;
-    color: var(--base-00);
+    color: var(--base-07);
   }
 }
 
@@ -475,8 +483,8 @@ article.recipe {
   }
 
   & .recipe-body {
-    background-color: var(--base-07);
-    color: var(--base-00);
+    background-color: var(--base-01);
+    color: var(--base-07);
     padding: 1.5rem 2rem 3rem;
     border-radius: 0.5em;
     font-size: 1em;
@@ -510,15 +518,17 @@ article.recipe {
     }
 
     & h5 {
-      color: var(--base-02);
+      color: var(--base-05);
     }
 
     & h6 {
-      color: var(--base-03);
+      color: var(--base-04);
     }
 
     & a {
-      color: var(--base-0f);
+      color: var(--base-0d);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
     }
 
     & p {
@@ -568,7 +578,7 @@ article.recipe {
   }
 
   & p code {
-    background: var(--base-03);
+    background: var(--base-02);
     border-radius: 3px;
     color: var(--base-07);
     padding: 0.2em 0.5em;
@@ -624,6 +634,25 @@ article.recipe {
 /* --- Print --- */
 
 @media print {
+  :root {
+    color-scheme: light;
+
+    --base-00: #fff;
+    --base-01: #fff;
+    --base-02: #fff;
+    --base-04: #000;
+    --base-05: #000;
+    --base-06: #000;
+    --base-07: #000;
+    --base-08: #000;
+    --base-09: #000;
+    --base-0a: #000;
+    --base-0b: #000;
+    --base-0c: #000;
+    --base-0d: #000;
+    --base-0e: #000;
+  }
+
   a[href] {
     text-decoration: none;
     color: black;
