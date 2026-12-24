@@ -1,0 +1,52 @@
+{{- $recipes := slice -}}
+{{- $categories := slice -}}
+{{- range .Site.RegularPages.ByTitle -}}
+  {{- $tags := slice -}}
+  {{- range .GetTerms "tags" -}}
+    {{- $tag := trim (lower .LinkTitle) " " -}}
+    {{- if $tag -}}
+      {{- $tags = $tags | append $tag -}}
+      {{- $categories = $categories | append $tag -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $recipes = $recipes | append (dict "url" .RelPermalink "title" .Title "content" (.Plain | htmlUnescape) "tags" $tags) -}}
+{{- end -}}
+
+
+<form class="recipe-search-controls" role="search" aria-labelledby="recipes-heading" hidden>
+  <div>
+    <label for="recipe-query">Search recipes</label>
+    <input
+      id="recipe-query"
+      name="q"
+      type="search"
+      placeholder="Name, ingredient, or instruction"
+      aria-describedby="recipe-search-help"
+      aria-controls="recipe-results"
+    />
+  </div>
+  <div>
+    <label for="recipe-category">Category</label>
+    <select id="recipe-category" name="category" aria-controls="recipe-results">
+      <option value="">All categories</option>
+      {{ range sort (uniq $categories) }}
+        <option value="{{ . }}">{{ . | title }}</option>
+      {{ end }}
+    </select>
+  </div>
+  <button type="button" data-clear-filters disabled>Clear filters</button>
+  <p id="recipe-search-help" class="recipe-search-help">
+    Search names, ingredients, and instructions. Choose a category to narrow the results.
+  </p>
+</form>
+
+<p class="recipe-search-count" role="status" aria-live="polite" aria-atomic="true" data-result-count hidden></p>
+
+<div class="recipe-search-empty" data-no-results hidden>
+  <h3>No recipes found</h3>
+  <p>Try another search or choose a different category.</p>
+</div>
+
+<script type="application/json" data-recipe-index>{{ $recipes | jsonify | safeJS }}</script>
+{{- $script := resources.Get "js/recipe-search.mjs" | resources.Fingerprint "sha512" -}}
+<script type="module" src="{{ $script.RelPermalink }}"></script>

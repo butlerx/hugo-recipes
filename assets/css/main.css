@@ -181,6 +181,96 @@ footer {
   margin-bottom: 2em;
 }
 
+/* --- Recipe Search --- */
+
+.recipe-browser [hidden] {
+  display: none;
+}
+
+.recipe-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1em;
+
+  & label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.4em;
+  }
+
+  & input,
+  & select,
+  & button {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    border: 1px solid var(--base-03);
+    border-radius: 0.5em;
+    background-color: var(--base-01);
+    color: var(--base-07);
+    font: inherit;
+    padding: 0.6em;
+
+    &:focus-visible {
+      outline: 2px solid var(--base-0a);
+      outline-offset: 3px;
+    }
+  }
+
+  & input,
+  & select {
+    width: 100%;
+  }
+
+  & input::placeholder {
+    color: var(--base-04);
+    opacity: 1;
+  }
+
+  & button {
+    cursor: pointer;
+    color: var(--base-0a);
+
+    &:hover:not(:disabled) {
+      background-color: var(--base-02);
+    }
+
+    &:disabled {
+      cursor: default;
+      color: var(--base-04);
+    }
+  }
+
+  @media (width < 40em) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.recipe-search-help {
+  grid-column: 1 / -1;
+  color: var(--base-04);
+  font-size: 0.9em;
+  margin: 0;
+}
+
+.recipe-search-count {
+  border-bottom: 1px solid var(--base-02);
+  color: var(--base-05);
+  font-size: 0.9em;
+  margin: 1.5em 0 1em;
+  padding-bottom: 0.75em;
+}
+
+.recipe-search-empty {
+  text-align: center;
+  padding: 2em 0;
+
+  & h3 {
+    color: var(--base-0a);
+    margin-bottom: 0;
+  }
+}
+
 /* --- Tags --- */
 
 .tag-cloud {

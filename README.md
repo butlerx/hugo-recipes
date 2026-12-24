@@ -8,6 +8,7 @@ fediverse creator tag, an RSS feed, and a PWA manifest out of the box.
 
 - Recipe pages with stats bar (servings, prep time, cook/cool time)
 - Tag-based categorisation with a recipe index on the homepage
+- Full-text recipe search with category filters, live counts, and a no-JavaScript fallback
 - [Schema.org Recipe](https://schema.org/Recipe) structured data (JSON-LD)
 - Open Graph meta tags (Mastodon, Bluesky, and other platforms)
 - Fediverse creator tag for author attribution on Mastodon
@@ -105,6 +106,28 @@ theme = "hugo-recipes"
 
 Place a PNG image at `assets/images/icon.png` (minimum 512×512px) in your site to override the default theme icon. Hugo
 will automatically generate favicon, Apple touch icon, and PWA icon sizes from it.
+
+## Search and Filters
+
+The homepage searches recipe titles, ingredients, instructions, and tags as you type. Search ignores case and accents;
+every word must match somewhere in the recipe. Select a category to narrow the results, or use **Clear filters** to
+reset both controls. Recipes without tags remain searchable under **All categories**.
+
+Search runs entirely in the browser, using an index generated with the homepage. No external service or additional Hugo
+output format is required. Only recipes included in the build are searchable; production builds exclude drafts by
+default. The recipe cards, metadata, and **Browse all tags** links remain available without JavaScript.
+
+The controls and index are in `layouts/partials/recipe-search.html`, the filtering logic is in
+`assets/js/recipe-search.mjs`, and styling is part of `assets/css/main.css`. Sites overriding the homepage template must
+adopt the theme's updated `layouts/index.html` to enable search. Existing Markdown outputs are unchanged.
+
+From the theme repository, run the dependency-free matching tests with Node.js:
+
+```sh
+npm test
+```
+
+The tests also run as part of `mise run check`.
 
 ## Adding Recipes
 

@@ -31,11 +31,12 @@
     {{- end -}}
 
 
-    <section class="homepage-section">
-      <h2>All Recipes</h2>
-      <div class="recipe-grid">
+    <section class="homepage-section recipe-browser" data-recipe-browser>
+      <h2 id="recipes-heading">All Recipes</h2>
+      {{ partial "recipe-search.html" . }}
+      <div class="recipe-grid" id="recipe-results">
         {{ range .Site.RegularPages.ByTitle }}
-          <a class="recipe-card" href="{{ .Permalink }}">
+          <a class="recipe-card" href="{{ .Permalink }}" data-recipe-url="{{ .RelPermalink }}">
             <h3>{{ .Title }}</h3>
             {{ $page := . -}}
             <div class="recipe-card-meta">

@@ -15,7 +15,11 @@ enter = "npm install --no-package-lock"
 
 [tasks.check]
 description = "Run all checks"
-depends     = ["format:check", "lint", "check:actions"]
+depends     = ["format:check", "lint", "test", "check:actions"]
+
+[tasks.test]
+description = "Test recipe search"
+run         = "npm test"
 
 [tasks.hooks]
 description = "Install the prek git hooks"
